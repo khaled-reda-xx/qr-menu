@@ -874,17 +874,17 @@
       const extra = document.getElementById("custExtra").value.trim() || "غير محدد";
       const notes = document.getElementById("custNotes").value.trim();
 
-      let msg = `🧾 *طلب جديد — ${brand}*\n`;
-      msg += `━━━━━━━━━━━━━━\n`;
-      msg += `👤 الاسم: ${name}\n`;
-      msg += `📍 نوع الطلب: *${orderType}* (${extra})\n`;
-      msg += `━━━━━━━━━━━━━━\n`;
+      let msg = `*طلب جديد — ${brand}*\n`;
+      msg += `──────────────\n`;
+      msg += `- الاسم: ${name}\n`;
+      msg += `- نوع الطلب: *${orderType}* (${extra})\n`;
+      msg += `──────────────\n`;
       lines.forEach(l => {
-        msg += `• ${l.qty}× ${l.name} = ${l.sub} ج.م\n`;
+        msg += `* ${l.qty}× ${l.name} = ${l.sub} ج.م\n`;
       });
-      if (notes) msg += `📝 ملاحظات: ${notes}\n`;
-      msg += `━━━━━━━━━━━━━━\n`;
-      msg += `💰 *الإجمالي: ${total} ج.م*`;
+      if (notes) msg += `- ملاحظات: ${notes}\n`;
+      msg += `──────────────\n`;
+      msg += `*الإجمالي: ${total} ج.م*`;
 
       const url = `https://wa.me/${customPhone}?text=${encodeURIComponent(msg)}`;
       window.open(url, "_blank");
