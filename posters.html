@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم بوسترات وإعلانات السوشيال ميديا للمطاعم والكافيهات | خالد رضا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: #07090f;
+      color: #f8fafc;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 70px; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(244, 63, 94, 0.16), transparent 45%),
+        linear-gradient(145deg, #0e1320, #111827);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 26px;
+      padding: 34px 26px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(24px, 4vw, 38px); font-weight: 900; line-height: 1.25; }
+    .hero h1 span { color: #fbbf24; }
+    .hero p { color: #cbd5e1; font-size: 15.5px; max-width: 680px; margin: 10px auto 20px; }
+    .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 14px; font-weight: 900; font-size: 14.5px;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+    }
+    .btn-primary { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #090d16; }
+    .btn-green { background: #10b981; color: #041b11; }
+
+    /* Gallery of 4 Live Designed Posters */
+    .sec-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .sec-sub { font-size: 13.5px; color: #94a3b8; margin-bottom: 18px; }
+    .posters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .ad-card {
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 22px 45px rgba(0,0,0,0.55);
+    }
+    .ad-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0;
+    }
+    .ad-overlay { position: absolute; inset: 0; z-index: 1; }
+    .ad-top, .ad-bottom { position: relative; z-index: 2; }
+
+    /* Style 1: Smash Burger */
+    .ad-burger .ad-bg { background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85'); }
+    .ad-burger .ad-overlay { background: linear-gradient(180deg, rgba(10,10,14,0.86) 0%, rgba(10,10,14,0.18) 46%, rgba(10,10,14,0.94) 100%); }
+
+    /* Style 2: Specialty Cafe */
+    .ad-cafe .ad-bg { background-image: url('https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85'); }
+    .ad-cafe .ad-overlay { background: linear-gradient(180deg, rgba(20,13,9,0.86) 0%, rgba(20,13,9,0.2) 48%, rgba(16,10,7,0.95) 100%); }
+
+    /* Style 3: Charcoal Grill */
+    .ad-grill .ad-bg { background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85'); }
+    .ad-grill .ad-overlay { background: linear-gradient(180deg, rgba(12,8,8,0.88) 0%, rgba(12,8,8,0.2) 48%, rgba(12,8,8,0.95) 100%); }
+
+    /* Style 4: Dessert & Waffle */
+    .ad-sweet .ad-bg { background-image: url('https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=800&q=85'); }
+    .ad-sweet .ad-overlay { background: linear-gradient(180deg, rgba(19,9,17,0.86) 0%, rgba(19,9,17,0.18) 48%, rgba(19,9,17,0.95) 100%); }
+
+    .ad-badge {
+      display: inline-block;
+      background: #f59e0b; color: #090d16;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 900;
+    }
+    .ad-cafe .ad-badge { background: #e6be94; }
+    .ad-grill .ad-badge { background: #ef4444; color: #fff; }
+    .ad-sweet .ad-badge { background: #f43f5e; color: #fff; }
+
+    .ad-brand { font-size: 12px; color: #e2e8f0; font-weight: 700; margin-top: 8px; }
+    .ad-h { font-size: 25px; font-weight: 900; line-height: 1.18; margin-top: 4px; color: #fff; }
+    .ad-h span { color: #fbbf24; }
+    .ad-cafe .ad-h span { color: #e6be94; }
+    .ad-grill .ad-h span { color: #f87171; }
+    .ad-sweet .ad-h span { color: #fb7185; }
+
+    .ad-p { font-size: 12.5px; color: #cbd5e1; margin-top: 6px; }
+    .ad-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .ad-price { font-size: 22px; font-weight: 900; color: #fbbf24; }
+    .ad-cta {
+      background: #fff; color: #090d16; font-weight: 900; font-size: 12px;
+      padding: 6px 13px; border-radius: 10px;
+    }
+
+    /* Pricing Packages */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+    .pkg {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .pkg.featured {
+      border: 2px solid #f59e0b;
+      background: linear-gradient(155deg, #161c2c 0%, #111827 100%);
+      box-shadow: 0 24px 50px rgba(245,158,11,0.14);
+    }
+    .pkg-tag {
+      display: inline-block; font-size: 12px; font-weight: 900;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); color: #34d399; margin-bottom: 8px;
+    }
+    .pkg.featured .pkg-tag { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .pkg h3 { font-size: 22px; font-weight: 900; }
+    .pkg-price { font-size: 38px; font-weight: 900; color: #fbbf24; margin: 6px 0; }
+    .pkg-price small { font-size: 15px; color: #94a3b8; font-weight: 700; }
+    .pkg ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: #cbd5e1; }
+    .pkg ul li::before { content: "✓ "; color: #34d399; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill">🎨 تصميم إعلانات وبوسترات سوشيال ميديا للمطاعم والكافيهات</div>
+      <h1>بوسترات إعلانية <span>توقف السكرول</span> وتزود طلبات مطعمك</h1>
+      <p id="customIntro">تصاميم مودرن جاهزة للإعلانات الممولة (فيسبوك، إنستجرام، وحالات واتساب) بألوان وهوية مطعمك — تسليم سريع وبجودة طباعة وسوشيال عالية.</p>
+      <div class="hero-btns">
+        <a class="btn btn-green" href="https://wa.me/201050884809?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%84%D9%85%D9%83%D8%A7%D9%86%D9%8A" target="_blank">💬 اطلب تصميمك الآن واتساب</a>
+        <a class="btn btn-primary" href="#packages">عرض الباقات والأسعار ↓</a>
+      </div>
+    </section>
+
+    <h2 class="sec-title">نماذج بوسترات إعلانية جاهزة (Portfolio)</h2>
+    <p class="sec-sub">كل تصميم بيتنفذ بألوان ولوجو وأصناف مطعمك الخاصة — المقاسات المناسبة للفيسبوك والإنستجرام والستوري.</p>
+
+    <div class="posters-grid">
+      <!-- 1 -->
+      <div class="ad-card ad-burger">
+        <div class="ad-bg"></div><div class="ad-overlay"></div>
+        <div class="ad-top">
+          <span class="ad-badge">🔥 عرض السماش</span>
+          <div class="ad-brand" id="b1">نموذج إعلان برجر</div>
+        </div>
+        <div class="ad-bottom">
+          <h3 class="ad-h">طعم <span>السماش</span> على أصوله</h3>
+          <p class="ad-p">دبل لحم بلدي + جبنة شيدر سايحة + فرايز مجاناً</p>
+          <div class="ad-foot">
+            <span class="ad-price">195 ج.م</span>
+            <span class="ad-cta">اطلب دليفري الآن</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ad-card ad-cafe">
+        <div class="ad-bg"></div><div class="ad-overlay"></div>
+        <div class="ad-top">
+          <span class="ad-badge">☕ مزاج القهوة</span>
+          <div class="ad-brand" id="b2">نموذج إعلان كافيه</div>
+        </div>
+        <div class="ad-bottom">
+          <h3 class="ad-h">انتعاش <span>سبانيش لاتيه</span></h3>
+          <p class="ad-p">إسبريسو دبل شوت محمص طازجاً مع كريمة باردة</p>
+          <div class="ad-foot">
+            <span class="ad-price">95 ج.م</span>
+            <span class="ad-cta">زورنا اليوم</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ad-card ad-grill">
+        <div class="ad-bg"></div><div class="ad-overlay"></div>
+        <div class="ad-top">
+          <span class="ad-badge">🍖 صينية العيلة</span>
+          <div class="ad-brand" id="b3">نموذج إعلان مشويات</div>
+        </div>
+        <div class="ad-bottom">
+          <h3 class="ad-h">ميكس جريل <span>على الفحم</span></h3>
+          <p class="ad-p">كفتة + شيش + ريش ضاني تكفي 4 أفراد ساخنة لباب البيت</p>
+          <div class="ad-foot">
+            <span class="ad-price">650 ج.م</span>
+            <span class="ad-cta">احجز صينيتك</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ad-card ad-sweet">
+        <div class="ad-bg"></div><div class="ad-overlay"></div>
+        <div class="ad-top">
+          <span class="ad-badge">🍫 غرقان شوكولاتة</span>
+          <div class="ad-brand" id="b4">نموذج إعلان حلويات</div>
+        </div>
+        <div class="ad-bottom">
+          <h3 class="ad-h">وافل <span>النوتيلا واللوتس</span></h3>
+          <p class="ad-p">مقرمش من بره وطري من جوه مع بولة آيس كريم فانيلا</p>
+          <div class="ad-foot">
+            <span class="ad-price">110 ج.م</span>
+            <span class="ad-cta">اطلبه دلوقتي</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="packages">
+      <h2 class="sec-title">باقات تصميم البوسترات</h2>
+      <p class="sec-sub">اختار بين التصميم الفردي لعرض سريع، أو الباقة الشهرية لتواجد مستمر طول الشهر.</p>
+
+      <div class="pricing-grid">
+        <div class="pkg">
+          <div>
+            <span class="pkg-tag">بوستر إعلاني واحد</span>
+            <h3>تصميم بوستر احترافي</h3>
+            <div class="pkg-price">450 <small>ج.م / للبوستر</small></div>
+            <ul>
+              <li>تصميم مودرن مخصص لعرض أو صنف معين</li>
+              <li>صياغة عنوان تسويقي جذاب يرفع النقرات</li>
+              <li>مقاسين جاهزين (بوست مربع + ستوري/ريلز)</li>
+              <li>تسليم خلال 24 ساعة + تعديل مجاني</li>
+            </ul>
+          </div>
+          <a class="btn btn-green" href="https://wa.me/201050884809?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20(450%20%D8%AC%D9%86%D9%8A%D9%87)" target="_blank">اطلب بوستر واحد (450 ج.م)</a>
+        </div>
+
+        <div class="pkg featured">
+          <div>
+            <span class="pkg-tag">🔥 باقة الشهر — وفر 600 جنيه</span>
+            <h3>باقة 8 بوسترات خلال الشهر</h3>
+            <div class="pkg-price">3,000 <small>ج.م / شهرياً</small></div>
+            <ul>
+              <li>8 تصاميم إعلانية احترافية متجددة طول الشهر (تصميمين أسبوعياً)</li>
+              <li>توحيد الهوية البصرية والألوان لصفحة المطعم أو الكافيه</li>
+              <li>كتابة كابشن تسويقي جاهز للنشر مع كل تصميم</li>
+              <li>مقاسات فيسبوك وإنستجرام + ستوري مجاناً</li>
+              <li>أولوية تنفيذ وتسليم منتظم أسبوعياً</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/201050884809?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%208%20%D8%A8%D9%88%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A7%D9%8B%20(3000%20%D8%AC%D9%86%D9%8A%D9%87)" target="_blank">احجز باقة الـ 8 بوسترات (3,000 ج.م)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const BRANDS = {
+      "7raa":     "مطعم حِراء للمشويات",
+      "grazia":   "Pizza Grazia",
+      "damashqy": "مطعم هنا الدمشقى",
+      "station":  "Station Café",
+      "yehia":    "وافل يحيي الحوامدية",
+      "geddo":    "مطعم وكافية جدو عبده",
+      "seekh":    "مطعم سيخ الشام",
+      "psycho":   "مطعم سايكو كريب",
+      "hadota":   "مطعم حدوتة",
+      "eltag":    "مطعم التاج السوري"
+    };
+    const p = new URLSearchParams(window.location.search);
+    const b = BRANDS[p.get("p")] || p.get("brand");
+    if (b) {
+      document.title = "نماذج إعلانات وبوسترات مخصصة لـ " + b;
+      document.getElementById("customIntro").textContent =
+        "نماذج توضيحية لأسلوب التصاميم الإعلانية المودرن لـ (" + b + ") — كل تصميم بيتنفذ بأصنافكم وألوانكم ولوجو المكان لرفع التفاعل والطلبات.";
+      ["b1","b2","b3","b4"].forEach(id => {
+        document.getElementById(id).textContent = b + " — نموذج توضيحي";
+      });
+    }
+  </script>
+</body>
+</html>
