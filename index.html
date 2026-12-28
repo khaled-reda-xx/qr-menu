@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>المنيو الإلكتروني الذكي | QR Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #151923;
+      --surface-2: #1d2331;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #f59e0b;
+      --accent-2: #ea580c;
+      --accent-glow: rgba(245, 158, 11, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+    }
+    [data-theme="cafe"] {
+      --bg: #100c0a;
+      --surface: #1b1411;
+      --surface-2: #261c18;
+      --accent: #d4a373;
+      --accent-2: #b07d4f;
+      --accent-glow: rgba(212, 163, 115, 0.25);
+    }
+    [data-theme="sweet"] {
+      --bg: #110910;
+      --surface: #1d111b;
+      --surface-2: #291826;
+      --accent: #f43f5e;
+      --accent-2: #e11d48;
+      --accent-glow: rgba(244, 63, 94, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 110px;
+    }
+
+    /* Demo Switcher Top Bar */
+    .demo-bar {
+      background: linear-gradient(90deg, #111827, #1e293b);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .demo-bar.hidden { display: none; }
+    .demo-modes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .demo-chip {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .demo-chip.active {
+      background: var(--accent);
+      color: #0b0d12;
+      border-color: var(--accent);
+    }
+    .demo-cta {
+      background: #10b981;
+      color: #051b11;
+      text-decoration: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      height: 215px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px 18px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,13,18,0.25) 0%, rgba(11,13,18,0.88) 78%, var(--bg) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      font-weight: 900;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px var(--accent-glow);
+      border: 2px solid rgba(255,255,255,0.22);
+      flex-shrink: 0;
+    }
+    .brand-info h1 {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .brand-info p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11.5px;
+    }
+    .open-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .qr-btn {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .qr-btn span { font-size: 17px; }
+
+    /* Promo Strip */
+    .promo-card {
+      margin: 8px 16px 14px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(234, 88, 12, 0.08));
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .promo-card strong { font-size: 13.5px; color: var(--accent); display: block; }
+    .promo-card span { font-size: 12px; color: var(--muted); }
+    .promo-badge {
+      background: var(--accent);
+      color: #0b0d12;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Search */
+    .search-wrap {
+      padding: 0 16px 12px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Categories */
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 16px 14px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      border-color: transparent;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    /* Menu Grid */
+    .menu-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .item-card:hover { border-color: rgba(255,255,255,0.18); }
+    .item-img {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .item-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .item-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tag-hot {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .item-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .price {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .price small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      border: none;
+      padding: 6px 15px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface-2);
+      padding: 4px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #0b0d12;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-num { font-weight: 800; font-size: 14px; min-width: 16px; text-align: center; }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 28px);
+      max-width: 530px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0d12;
+      padding: 13px 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+      cursor: pointer;
+      z-index: 50;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-bar.show { transform: translateX(-50%) translateY(0); }
+    .cart-left { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 15px; }
+    .cart-count {
+      background: #0b0d12;
+      color: var(--accent);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+    }
+    .cart-total { font-weight: 900; font-size: 15.5px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 560px;
+      border-radius: 24px 24px 0 0;
+      padding: 22px 20px 28px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 19px; font-weight: 900; }
+    .close-btn {
+      background: var(--surface-2);
+      border: none;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .order-type-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .type-opt {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .type-opt.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .field {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .wa-submit {
+      width: 100%;
+      background: #10b981;
+      color: #041b11;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* QR Table Stand Preview */
+    .qr-stand {
+      background: linear-gradient(145deg, #111827, #090d16);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      margin: 8px auto;
+      max-width: 310px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .qr-box {
+      background: #fff;
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-block;
+      margin: 14px 0;
+    }
+    .qr-box img { width: 170px; height: 170px; display: block; }
+
+    .footer-credit {
+      text-align: center;
+      margin-top: 28px;
+      padding: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-credit a {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Switcher Top Bar (auto-hidden if ?clean=1) -->
+  <div class="demo-bar" id="demoBar">
+    <div class="demo-modes">
+      <span>معاينة الثيم:</span>
+      <button class="demo-chip active" onclick="switchPreset('grill')">🔥 مطعم وبرجر</button>
+      <button class="demo-chip" onclick="switchPreset('cafe')">☕ كافيه وقهوة</button>
+      <button class="demo-chip" onclick="switchPreset('sweet')">🍕 بيتزا وكريب</button>
+    </div>
+    <a class="demo-cta" href="https://wa.me/201050884809?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%AC%D8%A8%D9%86%D9%8A%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%88%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D9%86%D9%81%D8%B0%D9%87%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A" target="_blank">
+      اطلب منيو لمطعمك ✨
+    </a>
+  </div>
+
+  <div class="app-shell">
+    <header class="hero" id="heroBg">
+      <div class="hero-content">
+        <div class="brand-row">
+          <div class="brand-logo" id="brandLogo">م</div>
+          <div class="brand-info">
+            <h1 id="brandName">مطعم وكافيه السلطان</h1>
+            <p id="brandSub">أقوى تجربة طعم بطلب سريع ومباشر</p>
+            <div class="status-row">
+              <span class="open-pill">● مفتوح الآن</span>
+              <span>⚡ طلب مباشر بدون عمولة</span>
+            </div>
+          </div>
+        </div>
+        <button class="qr-btn" onclick="openQrModal()">
+          <span>📱</span>
+          كارت QR
+        </button>
+      </div>
+    </header>
+
+    <div class="promo-card">
+      <div>
+        <strong id="promoTitle">🔥 خصم 15% على أول طلب أونلاين!</strong>
+        <span>اختار أصنافك وابعت طلبك مباشرة على واتساب المطعم في ثواني</span>
+      </div>
+      <div class="promo-badge">بدون انتظار</div>
+    </div>
+
+    <div id="previewNote" style="display:none;margin:0 16px 12px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px dashed rgba(255,255,255,0.2);font-size:12px;color:var(--muted);text-align:center;">
+      👀 نسخة معاينة مجانية — الأصناف والصور والأسعار للتوضيح فقط، وبتتغير بمنيو المكان الحقيقي عند التنفيذ
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 ابحث عن صنف في المنيو..." oninput="renderMenu()" />
+    </div>
+
+    <div class="cats" id="catTabs"></div>
+    <div class="menu-list" id="menuList"></div>
+
+    <div class="footer-credit">
+      منيو إلكتروني ذكي بتقنية QR + طلب واتساب مباشر<br/>
+      <a href="https://wa.me/201050884809?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B5%D9%85%D9%85%20%D9%85%D9%86%D9%8A%D9%88%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A" target="_blank">صمّم منيو مماثل لمطعمك أو كافيهك الآن ←</a>
+    </div>
+  </div>
+
+  <!-- Floating Cart -->
+  <div class="cart-bar" id="cartBar" onclick="openCartModal()">
+    <div class="cart-left">
+      <div class="cart-count" id="cartCount">0</div>
+      <span>عرض السلة وإتمام الطلب</span>
+    </div>
+    <div class="cart-total" id="cartTotal">0 ج.م ←</div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="cartModal" onclick="if(event.target===this)closeCartModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🛒 مراجعة الطلب</h3>
+        <button class="close-btn" onclick="closeCartModal()">✕</button>
+      </div>
+      <div id="cartItemsBox"></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--border);margin-top:10px;font-weight:900;font-size:16px;">
+        <span>الإجمالي</span>
+        <span id="modalTotal" style="color:var(--accent)">0 ج.م</span>
+      </div>
+
+      <div class="order-type-row">
+        <div class="type-opt active" onclick="setOrderType('صالة', this)">🍽️ داخل المكان</div>
+        <div class="type-opt" onclick="setOrderType('تيك أواي', this)">🛍️ تيك أواي</div>
+        <div class="type-opt" onclick="setOrderType('دليفري', this)">🛵 دليفري</div>
+      </div>
+
+      <input class="field" id="custName" placeholder="الاسم (اختياري)" />
+      <input class="field" id="custExtra" placeholder="رقم الطاولة (مثلاً: طاولة 4)" />
+      <input class="field" id="custNotes" placeholder="ملاحظات على الطلب (بدون بصل، صوص زيادة...)" />
+
+      <button class="wa-submit" onclick="sendWhatsAppOrder()">💬 إرسال الطلب الآن عبر واتساب</button>
+    </div>
+  </div>
+
+  <!-- QR Table Stand Modal -->
+  <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this)closeQrModal()">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-head">
+        <h3>📱 كارت الطاولة الذكي (QR Stand)</h3>
+        <button class="close-btn" onclick="closeQrModal()">✕</button>
+      </div>
+      <div class="qr-stand">
+        <div style="font-size:12px;color:var(--accent);font-weight:800;">امسح الكود واطلب بدون انتظار</div>
+        <h4 id="qrBrandTitle" style="font-size:20px;font-weight:900;margin-top:4px;">مطعم السلطان</h4>
+        <div class="qr-box">
+          <img id="qrImg" alt="QR Code" src="" />
+        </div>
+        <div style="font-size:12px;color:#cbd5e1;">افتح كاميرا الموبايل لتصفح المنيو والأسعار</div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">يُسلّم مع المنيو تصميم كارت الطاولة جاهز للطباعة بجودة عالية!</p>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      grill: {
+        defaultName: "مطعم السلطان جريل & برجر",
+        sub: "برجر سماش على الفحم ومشويات طازجة يومياً",
+        hero: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80",
+        promo: "🔥 عرض اليوم: كومبو بطاطس ومشروب مجاناً مع أي دبل برجر!",
+        cats: ["الأكثر طلباً", "برجر سماش", "مشويات", "مقبلات", "مشروبات"],
+        items: [
+          { id: "g1", cat: "الأكثر طلباً", name: "دبل سماش ترافل برجر", desc: "قطعتين لحم بلدي صافي مع جبنة شيدر سايحة، بصل مكرمل وصوص ترافل مميز", price: 195, hot: "الأكثر مبيعاً", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" },
+          { id: "g2", cat: "الأكثر طلباً", name: "وجبة ميكس جريل ملكي", desc: "كفتة الحاتي + شيش طاووق + ريش ضاني متبلة مع أرز بسمتي وطحينة وعيش طازج", price: 280, hot: "وجبة شيف", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" },
+          { id: "g3", cat: "برجر سماش", name: "كرسبي تشيكن رانش", desc: "صدور دجاج مقرمشة مع خس طازج، جبنة أمريكي، خيار مخلل وصوص الرانش الكريمي", price: 165, hot: "", img: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80" },
+          { id: "g4", cat: "برجر سماش", name: "ماشروم سويس برجر", desc: "برجر مشوي على اللهب مع مشروم فريش بالزبدة وجبنة سويسرية غنية", price: 180, hot: "جديد", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=400&q=80" },
+          { id: "g5", cat: "مشويات", name: "نصف فرخة مسحب على الفحم", desc: "تتبيلة أعشاب خاصة مشوية على الفحم بدون عظم مع بطاطس وثومية سوري", price: 210, hot: "", img: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+          { id: "g6", cat: "مقبلات", name: "فرايز شيدر وهالبينو", desc: "بطاطس مقرمشة مغطاة بصوص الجبنة الشيدر الساخن وقطع البيكون والهالبينو", price: 85, hot: "", img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=400&q=80" },
+          { id: "g7", cat: "مشروبات", name: "موهيتو ليمون نعناع فريش", desc: "انتعاش الليمون الطبيعي مع أوراق النعناع والصودا المثلجة", price: 65, hot: "", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" }
+        ]
+      },
+      cafe: {
+        defaultName: "كافيه أروما للقهوة المختصة",
+        sub: "قهوة مختصة، مشروبات مثلجة، وحلويات مخبوزة يومياً",
+        hero: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80",
+        promo: "☕ عرض الصباح: كرواسون زبدة بنصف السعر مع أي قهوة مختصة!",
+        cats: ["الأكثر طلباً", "قهوة ساخنة", "آيس كوفي", "حلويات ومخبوزات", "فريش وموهيتو"],
+        items: [
+          { id: "c1", cat: "الأكثر طلباً", name: "آيس سبانيش لاتيه", desc: "إسبريسو دبل شوت مع حليب بارد مكثف محلى ولمسة قرفة ناعمة", price: 95, hot: "الأكثر طلباً", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80" },
+          { id: "c2", cat: "الأكثر طلباً", name: "سان سيباستيان تشيز كيك", desc: "تشيز كيك إسباني كريمي يذوب في الفم مغطى بصوص الشوكولاتة البلجيكية الدافئ", price: 120, hot: "تريند", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=400&q=80" },
+          { id: "c3", cat: "قهوة ساخنة", name: "فلات وايت مختص", desc: "حبوب أرابيكا 100% محمصة طازجاً مع رغوة حليب مخملية", price: 80, hot: "", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80" },
+          { id: "c4", cat: "آيس كوفي", name: "فرنش فانيلا فرابيه", desc: "قهوة مثلجة مخفوقة بالكريمة وصوص الكراميل المملح", price: 105, hot: "", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80" },
+          { id: "c5", cat: "حلويات ومخبوزات", name: "كرواسون بستاشيو إيطالي", desc: "كرواسون فرنسي مورّق بالزبدة محشو بكريمة الفستق الغنية", price: 90, hot: "طازج", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80" },
+          { id: "c6", cat: "فريش وموهيتو", name: "باشون فروت موهيتو", desc: "مزيج استوائي منعش من الباشون فروت والليمون والنعناع الفريش", price: 85, hot: "", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=80" }
+        ]
+      },
+      sweet: {
+        defaultName: "بيتزا وكريب نابولي",
+        sub: "عجينة إيطالية أصلية، كريب مقرمش، ووافل غرقان شوكولاتة",
+        hero: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80",
+        promo: "🍕 عرض الشلة: اشتري 2 بيتزا وسط واحصل على الثالثة هدية!",
+        cats: ["الأكثر طلباً", "بيتزا إيطالي", "كريب حادق", "وافل وحلو"],
+        items: [
+          { id: "s1", cat: "الأكثر طلباً", name: "بيتزا تشيكن باربيكيو رانش", desc: "قطع دجاج مشوي، موتزاريلا طبيعي، فلفل ألوان وصوص الرانش والباربيكيو", price: 175, hot: "الأكثر طلباً", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" },
+          { id: "s2", cat: "الأكثر طلباً", name: "كريب سوبر كرسبي ميكس", desc: "استربس دجاج + تركي مدخن + موتزاريلا سايحة وبطاطس داخل عجينة كريب ذهبية", price: 135, hot: "جامبو", img: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=400&q=80" },
+          { id: "s3", cat: "بيتزا إيطالي", name: "بيتزا بيبروني دبل تشيز", desc: "شرائح بيبروني بقري مدخن مع طبقة مضاعفة من جبنة الموتزاريلا والريحان", price: 185, hot: "", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=400&q=80" },
+          { id: "s4", cat: "وافل وحلو", name: "وافل نوتيلا ولوتس البلجيكي", desc: "وافل مقرمش ساخن نصف نوتيلا بالبندق ونصف زبدة لوتس مع آيس كريم فانيلا", price: 110, hot: "حلو الشيف", img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&q=80" }
+        ]
+      }
+    };
+
+    // Short preview links: ?r=key
+    const CLIENTS = {
+      seman:     { brand: "مطعم سمان عبله للمشويات", type: "grill", phone: "201040400283" },
+      ghaith:    { brand: "مطعم الغيث السوري", type: "grill", phone: "201008067894" },
+      semsem:    { brand: "مطعم سمسم", type: "grill", phone: "201108497969" },
+      makka:     { brand: "مشويات مكة للمأكولات", type: "grill", phone: "201284756990" },
+      harris:    { brand: "Harris Café Port Ghalib", type: "cafe", phone: "201003996118" },
+      saada:     { brand: "كافيه صاحبة السعادة", type: "cafe", phone: "201201465699" },
+      porto:     { brand: "كافيه بورتو المعادي", type: "cafe", phone: "201017695772" },
+      m5m5a:     { brand: "مخمخة بار", type: "sweet", phone: "201153916060" },
+      haramein:  { brand: "بيتزا وكريب الحرمين", type: "sweet", phone: "201032036560" },
+      citycrepe: { brand: "سيتي كريب زهراء مدينة نصر", type: "sweet", phone: "201143142443" }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const client = CLIENTS[params.get("r")];
+    let currentType = client ? client.type : (PRESETS[params.get("type")] ? params.get("type") : "grill");
+    const customBrand = client ? client.brand : params.get("brand");
+    const customSub = params.get("sub");
+    const customPhone = client ? client.phone : (params.get("phone") || "201050884809");
+    if (client || params.get("clean") === "1") {
+      document.getElementById("demoBar").classList.add("hidden");
+      document.getElementById("previewNote").style.display = "block";
+    }
+
+    let activeCat = "الكل";
+    let cart = {};
+    let orderType = "صالة";
+
+    function applyTheme() {
+      const p = PRESETS[currentType];
+      document.documentElement.setAttribute("data-theme", currentType);
+      const name = customBrand || p.defaultName;
+      const sub = customSub || p.sub;
+      document.title = name + " | المنيو الإلكتروني";
+      document.getElementById("brandName").textContent = name;
+      document.getElementById("qrBrandTitle").textContent = name;
+      document.getElementById("brandSub").textContent = sub;
+      document.getElementById("brandLogo").textContent = name.trim().charAt(0);
+      document.getElementById("heroBg").style.backgroundImage = `url('${p.hero}')`;
+      document.getElementById("promoTitle").textContent = p.promo;
+
+      document.querySelectorAll(".demo-chip").forEach((b, idx) => {
+        const key = ["grill", "cafe", "sweet"][idx];
+        b.classList.toggle("active", key === currentType);
+      });
+
+      activeCat = "الكل";
+      renderCats();
+      renderMenu();
+    }
+
+    function switchPreset(type) {
+      currentType = type;
+      cart = {};
+      updateCartBar();
+      applyTheme();
+    }
+
+    function renderCats() {
+      const cats = ["الكل", ...PRESETS[currentType].cats];
+      const box = document.getElementById("catTabs");
+      box.innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="selectCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function selectCat(cat) {
+      activeCat = cat;
+      renderCats();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const items = PRESETS[currentType].items.filter(it => {
+        const matchCat = activeCat === "الكل" || it.cat === activeCat;
+        const matchQ = !q || it.name.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const box = document.getElementById("menuList");
+      box.innerHTML = items.map(it => {
+        const qty = cart[it.id] || 0;
+        const ctrl = qty === 0
+          ? `<button class="add-btn" onclick="changeQty('${it.id}', 1)">+ إضافة</button>`
+          : `<div class="qty-ctrl">
+               <button class="qty-btn" onclick="changeQty('${it.id}', 1)">+</button>
+               <span class="qty-num">${qty}</span>
+               <button class="qty-btn" onclick="changeQty('${it.id}', -1)">−</button>
+             </div>`;
+        return `
+          <div class="item-card">
+            <img class="item-img" src="${it.img}" alt="${it.name}" loading="lazy" />
+            <div class="item-body">
+              <div class="item-top">
+                <span class="item-title">${it.name}</span>
+                ${it.hot ? `<span class="tag-hot">${it.hot}</span>` : ""}
+              </div>
+              <p class="item-desc">${it.desc}</p>
+              <div class="item-foot">
+                <div class="price">${it.price} <small>ج.م</small></div>
+                ${ctrl}
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderMenu();
+      updateCartBar();
+      if (document.getElementById("cartModal").classList.contains("open")) {
+        renderCartModalItems();
+      }
+    }
+
+    function getCartSummary() {
+      let count = 0, total = 0;
+      const lines = [];
+      PRESETS[currentType].items.forEach(it => {
+        if (cart[it.id]) {
+          count += cart[it.id];
+          total += cart[it.id] * it.price;
+          lines.push({ ...it, qty: cart[it.id], sub: cart[it.id] * it.price });
+        }
+      });
+      return { count, total, lines };
+    }
+
+    function updateCartBar() {
+      const { count, total } = getCartSummary();
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total + " ج.م ←";
+      document.getElementById("cartBar").classList.toggle("show", count > 0);
+    }
+
+    function openCartModal() {
+      renderCartModalItems();
+      document.getElementById("cartModal").classList.add("open");
+    }
+    function closeCartModal() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function renderCartModalItems() {
+      const { lines, total } = getCartSummary();
+      if (lines.length === 0) {
+        closeCartModal();
+        return;
+      }
+      document.getElementById("cartItemsBox").innerHTML = lines.map(l => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div>
+            <div style="font-weight:800;font-size:14px;">${l.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${l.price} ج.م × ${l.qty}</div>
+          </div>
+          <div style="font-weight:800;color:var(--accent);">${l.sub} ج.م</div>
+        </div>
+      `).join("");
+      document.getElementById("modalTotal").textContent = total + " ج.م";
+    }
+
+    function setOrderType(type, el) {
+      orderType = type;
+      document.querySelectorAll(".type-opt").forEach(o => o.classList.remove("active"));
+      el.classList.add("active");
+      const extra = document.getElementById("custExtra");
+      if (type === "صالة") extra.placeholder = "رقم الطاولة (مثلاً: طاولة 4)";
+      else if (type === "تيك أواي") extra.placeholder = "وقت الاستلام التقريبي ورقم الموبايل";
+      else extra.placeholder = "العنوان بالتفصيل ورقم الموبايل";
+    }
+
+    function sendWhatsAppOrder() {
+      const { lines, total } = getCartSummary();
+      const brand = document.getElementById("brandName").textContent;
+      const name = document.getElementById("custName").value.trim() || "عميل";
+      const extra = document.getElementById("custExtra").value.trim() || "غير محدد";
+      const notes = document.getElementById("custNotes").value.trim();
+
+      let msg = `🧾 *طلب جديد — ${brand}*\n`;
+      msg += `━━━━━━━━━━━━━━\n`;
+      msg += `👤 الاسم: ${name}\n`;
+      msg += `📍 نوع الطلب: *${orderType}* (${extra})\n`;
+      msg += `━━━━━━━━━━━━━━\n`;
+      lines.forEach(l => {
+        msg += `• ${l.qty}× ${l.name} = ${l.sub} ج.م\n`;
+      });
+      if (notes) msg += `📝 ملاحظات: ${notes}\n`;
+      msg += `━━━━━━━━━━━━━━\n`;
+      msg += `💰 *الإجمالي: ${total} ج.م*`;
+
+      const url = `https://wa.me/${customPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function openQrModal() {
+      const url = window.location.href;
+      document.getElementById("qrImg").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}`;
+      document.getElementById("qrModal").classList.add("open");
+    }
+    function closeQrModal() {
+      document.getElementById("qrModal").classList.remove("open");
+    }
+
+    applyTheme();
+  </script>
+</body>
+</html>
