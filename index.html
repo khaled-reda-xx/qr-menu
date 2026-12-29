@@ -36,6 +36,14 @@
       --accent-2: #e11d48;
       --accent-glow: rgba(244, 63, 94, 0.28);
     }
+    [data-theme="cosmetics"] {
+      --bg: #0f090e;
+      --surface: #1a1019;
+      --surface-2: #261824;
+      --accent: #f472b6;
+      --accent-2: #db2777;
+      --accent-glow: rgba(244, 114, 182, 0.30);
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -197,8 +205,8 @@
       margin: 8px 16px 14px;
       padding: 13px 16px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(234, 88, 12, 0.08));
-      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--accent-glow);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -538,6 +546,7 @@
       <button class="demo-chip active" onclick="switchPreset('grill')">🔥 مطعم وبرجر</button>
       <button class="demo-chip" onclick="switchPreset('cafe')">☕ كافيه وقهوة</button>
       <button class="demo-chip" onclick="switchPreset('sweet')">🍕 بيتزا وكريب</button>
+      <button class="demo-chip" onclick="switchPreset('cosmetics')">💄 كوزماتيكس</button>
     </div>
     <a class="demo-cta" href="https://wa.me/201050884809?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%AC%D8%A8%D9%86%D9%8A%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%88%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D9%86%D9%81%D8%B0%D9%87%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A" target="_blank">
       اطلب منيو لمطعمك ✨
@@ -568,13 +577,13 @@
     <div class="promo-card">
       <div>
         <strong id="promoTitle">🔥 خصم 15% على أول طلب أونلاين!</strong>
-        <span>اختار أصنافك وابعت طلبك مباشرة على واتساب المطعم في ثواني</span>
+        <span id="promoSub">اختار أصنافك وابعت طلبك مباشرة على واتساب المطعم في ثواني</span>
       </div>
       <div class="promo-badge">بدون انتظار</div>
     </div>
 
     <div id="previewNote" style="display:none;margin:0 16px 12px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px dashed rgba(255,255,255,0.2);font-size:12px;color:var(--muted);text-align:center;">
-      👀 نسخة معاينة مجانية — الأصناف والصور والأسعار للتوضيح فقط، وبتتغير بمنيو المكان الحقيقي عند التنفيذ
+      👀 نسخة معاينة مجانية — المنتجات والصور والأسعار للتوضيح فقط، وبتتغير بمنتجات وأسعار المكان الحقيقي عند التنفيذ
     </div>
 
     <div class="search-wrap">
@@ -612,7 +621,7 @@
         <span id="modalTotal" style="color:var(--accent)">0 ج.م</span>
       </div>
 
-      <div class="order-type-row">
+      <div class="order-type-row" id="orderTypeRow">
         <div class="type-opt active" onclick="setOrderType('صالة', this)">🍽️ داخل المكان</div>
         <div class="type-opt" onclick="setOrderType('تيك أواي', this)">🛍️ تيك أواي</div>
         <div class="type-opt" onclick="setOrderType('دليفري', this)">🛵 دليفري</div>
@@ -630,7 +639,7 @@
   <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this)closeQrModal()">
     <div class="modal" style="text-align:center;">
       <div class="modal-head">
-        <h3>📱 كارت الطاولة الذكي (QR Stand)</h3>
+        <h3 id="qrModalTitle">📱 كارت الطاولة الذكي (QR Stand)</h3>
         <button class="close-btn" onclick="closeQrModal()">✕</button>
       </div>
       <div class="qr-stand">
@@ -639,9 +648,9 @@
         <div class="qr-box">
           <img id="qrImg" alt="QR Code" src="" />
         </div>
-        <div style="font-size:12px;color:#cbd5e1;">افتح كاميرا الموبايل لتصفح المنيو والأسعار</div>
+        <div style="font-size:12px;color:#cbd5e1;" id="qrHintText">افتح كاميرا الموبايل لتصفح المنيو والأسعار</div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">يُسلّم مع المنيو تصميم كارت الطاولة جاهز للطباعة بجودة عالية!</p>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">يُسلّم مع المنيو تصميم الكارت الذكي جاهز للطباعة بجودة عالية!</p>
     </div>
   </div>
 
@@ -690,11 +699,31 @@
           { id: "s3", cat: "بيتزا إيطالي", name: "بيتزا بيبروني دبل تشيز", desc: "شرائح بيبروني بقري مدخن مع طبقة مضاعفة من جبنة الموتزاريلا والريحان", price: 185, hot: "", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=400&q=80" },
           { id: "s4", cat: "وافل وحلو", name: "وافل نوتيلا ولوتس البلجيكي", desc: "وافل مقرمش ساخن نصف نوتيلا بالبندق ونصف زبدة لوتس مع آيس كريم فانيلا", price: 110, hot: "حلو الشيف", img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&q=80" }
         ]
+      },
+      cosmetics: {
+        isStore: true,
+        defaultName: "محل ال زغاو كوزماتيكس",
+        sub: "مستحضرات تجميل أصلية، عناية بالبشرة والشعر، وعطور فاخرة",
+        hero: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80",
+        promo: "✨ عرض الجمال: شحن مجاني أو هدية مع أي طلب فوق 600 ج.م!",
+        promoSub: "اختاري منتجاتك المفضلة وابعتي طلبك مباشرة على واتساب المحل في ثواني",
+        searchPlaceholder: "🔍 ابحثي عن منتج (سيروم، روج، عطر، شامبو...)",
+        cats: ["الأكثر مبيعاً", "العناية بالبشرة", "المكياج", "العناية بالشعر", "العطور"],
+        items: [
+          { id: "k1", cat: "الأكثر مبيعاً", name: "سيروم فيتامين C للنضارة والتفتيح", desc: "سيروم مركز بفيتامين سي وحمض الهيالورونيك لإشراقة فورية وتوحيد لون البشرة", price: 320, hot: "الأكثر مبيعاً", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80" },
+          { id: "k2", cat: "الأكثر مبيعاً", name: "باليت آيشادو نود 18 لون مات ولمعة", desc: "ألوان ثابتة عالية التغطية وسهلة الدمج تناسب الإطلالات اليومية والمناسبات", price: 450, hot: "تريند", img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=400&q=80" },
+          { id: "k3", cat: "المكياج", name: "روج مات ثابت 24 ساعة (درجات متنوعة)", desc: "قوام مخملي ناعم لا يسبب جفاف الشفاه بثبات يدوم طوال اليوم", price: 165, hot: "", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=400&q=80" },
+          { id: "k4", cat: "العناية بالبشرة", name: "غسول ومرطب يومي للبشرة الحساسة", desc: "ينظف المسام بعمق ويحافظ على نعومة وترطيب البشرة بدون جفاف", price: 240, hot: "عناية يومية", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80" },
+          { id: "k5", cat: "العناية بالشعر", name: "ماسك وزيت الأرجان لترميم الشعر", desc: "يعالج التقصف والهيشان ويمنح الشعر لمعاناً صحياً من أول استخدام", price: 290, hot: "", img: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=400&q=80" },
+          { id: "k6", cat: "العطور", name: "عطر حريمي فانيلا ومسك (100 مل)", desc: "ثبات عالي وفوحان جذاب يدوم طويلاً بلمسة زهور الفانيلا والعود الناعم", price: 550, hot: "مميز", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=400&q=80" },
+          { id: "k7", cat: "المكياج", name: "مجموعة فرش مكياج احترافية (10 قطع)", desc: "شعيرات ناعمة جداً لتوزيع الفاونديشن والكونتور والبلاشر باحترافية", price: 310, hot: "", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80" }
+        ]
       }
     };
 
     // Short preview links: ?r=key
     const CLIENTS = {
+      zaghaw:    { brand: "محل ال زغاو", type: "cosmetics", phone: "201003361120" },
       seman:     { brand: "مطعم سمان عبله للمشويات", type: "grill", phone: "201040400283" },
       ghaith:    { brand: "مطعم الغيث السوري", type: "grill", phone: "201008067894" },
       semsem:    { brand: "مطعم سمسم", type: "grill", phone: "201108497969" },
@@ -734,9 +763,36 @@
       document.getElementById("brandLogo").textContent = name.trim().charAt(0);
       document.getElementById("heroBg").style.backgroundImage = `url('${p.hero}')`;
       document.getElementById("promoTitle").textContent = p.promo;
+      document.getElementById("promoSub").textContent = p.promoSub || "اختار أصنافك وابعت طلبك مباشرة على واتساب المطعم في ثواني";
+      document.getElementById("searchInput").placeholder = p.searchPlaceholder || "🔍 ابحث عن صنف في المنيو...";
+
+      const typeRow = document.getElementById("orderTypeRow");
+      if (p.isStore) {
+        orderType = "شحن وتوصيل";
+        typeRow.innerHTML = `
+          <div class="type-opt active" onclick="setOrderType('شحن وتوصيل', this)">🛵 شحن وتوصيل</div>
+          <div class="type-opt" onclick="setOrderType('استلام من المحل', this)">🛍️ استلام من المحل</div>
+          <div class="type-opt" onclick="setOrderType('حجز منتج', this)">✨ حجز منتج</div>
+        `;
+        document.getElementById("custExtra").placeholder = "العنوان بالتفصيل ورقم الموبايل";
+        document.getElementById("custNotes").placeholder = "ملاحظات (الدرجة المطلوبة، تغليف هدية...)";
+        document.getElementById("qrModalTitle").textContent = "📱 كارت المحل الذكي (QR Stand)";
+        document.getElementById("qrHintText").textContent = "افتح كاميرا الموبايل لتصفح المنتجات والأسعار";
+      } else {
+        orderType = "صالة";
+        typeRow.innerHTML = `
+          <div class="type-opt active" onclick="setOrderType('صالة', this)">🍽️ داخل المكان</div>
+          <div class="type-opt" onclick="setOrderType('تيك أواي', this)">🛍️ تيك أواي</div>
+          <div class="type-opt" onclick="setOrderType('دليفري', this)">🛵 دليفري</div>
+        `;
+        document.getElementById("custExtra").placeholder = "رقم الطاولة (مثلاً: طاولة 4)";
+        document.getElementById("custNotes").placeholder = "ملاحظات على الطلب (بدون بصل، صوص زيادة...)";
+        document.getElementById("qrModalTitle").textContent = "📱 كارت الطاولة الذكي (QR Stand)";
+        document.getElementById("qrHintText").textContent = "افتح كاميرا الموبايل لتصفح المنيو والأسعار";
+      }
 
       document.querySelectorAll(".demo-chip").forEach((b, idx) => {
-        const key = ["grill", "cafe", "sweet"][idx];
+        const key = ["grill", "cafe", "sweet", "cosmetics"][idx];
         b.classList.toggle("active", key === currentType);
       });
 
@@ -863,7 +919,7 @@
       el.classList.add("active");
       const extra = document.getElementById("custExtra");
       if (type === "صالة") extra.placeholder = "رقم الطاولة (مثلاً: طاولة 4)";
-      else if (type === "تيك أواي") extra.placeholder = "وقت الاستلام التقريبي ورقم الموبايل";
+      else if (type === "تيك أواي" || type === "استلام من المحل" || type === "حجز منتج") extra.placeholder = "موعد الاستلام التقريبي ورقم الموبايل";
       else extra.placeholder = "العنوان بالتفصيل ورقم الموبايل";
     }
 
